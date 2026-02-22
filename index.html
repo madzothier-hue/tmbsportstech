@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TMB Sports Tech · Football Tournament 2026</title>
+<meta name="description" content="TMB Sports Tech - La meilleure application de tournoi de football. Nouveau format Champions League 2026.">
+<meta name="author" content="Thierno Madjou Bah - TMB Sports Tech">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&family=Barlow+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;--gold-l:#F0D078;--gold-d:#8B6914;
+  --navy:#04091A;--navy2:#081228;--navy3:#0B1A3A;
+  --blue:#1340A0;--silver:#9BB0D0;--white:#E8EFFF;
+  --red:#E03535;--green:#27C96A;--orange:#F07030;
+  --tmb1:#C9A84C;--tmb2:#1340A0;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Rajdhani',sans-serif;background:var(--navy);color:var(--white);min-height:100vh;overflow-x:hidden;}
+
+/* STARS */
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;
+background:
+radial-gradient(ellipse 90% 50% at 50% -5%,rgba(19,64,160,.35) 0%,transparent 65%),
+radial-gradient(ellipse 60% 40% at 90% 105%,rgba(201,168,76,.12) 0%,transparent 60%);}
+.s{position:absolute;border-radius:50%;background:#fff;animation:tw var(–d,3s) ease-in-out infinite alternate;}
+@keyframes tw{from{opacity:calc(var(–o,.4)*.25);transform:scale(.6);}to{opacity:var(–o,.4);transform:scale(1.3);}}
+
+#app{position:relative;z-index:1;}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:200;background:rgba(4,9,26,.93);backdrop-filter:blur(22px);
+border-bottom:1px solid rgba(201,168,76,.28);padding:.6rem 1rem .5rem;text-align:center;}
+.tmb-brand{
+display:flex;align-items:center;justify-content:center;gap:.5rem;margin-bottom:.15rem;
+}
+.tmb-logo{
+width:38px;height:38px;
+background:linear-gradient(135deg,var(–gold-d),var(–gold-l));
+clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+display:flex;align-items:center;justify-content:center;
+font-family:‘Bebas Neue’,sans-serif;font-size:.85rem;color:var(–navy);font-weight:900;
+letter-spacing:.05em;flex-shrink:0;
+}
+.tmb-title-wrap{text-align:left;}
+h1{font-family:‘Bebas Neue’,sans-serif;font-size:clamp(1.2rem,4vw,2rem);letter-spacing:.15em;
+background:linear-gradient(135deg,var(–gold-d),var(–gold-l),var(–gold));
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+.tmb-sub-brand{font-family:‘Barlow Condensed’,sans-serif;font-size:.62rem;letter-spacing:.3em;
+color:var(–silver);text-transform:uppercase;}
+.app-title{font-family:‘Barlow Condensed’,sans-serif;font-size:.7rem;letter-spacing:.35em;
+color:rgba(201,168,76,.6);margin-bottom:.45rem;text-align:center;}
+.tabs{display:flex;justify-content:center;gap:.28rem;flex-wrap:wrap;}
+.tab{font-family:‘Bebas Neue’,sans-serif;font-size:.85rem;letter-spacing:.11em;
+background:none;border:1px solid rgba(201,168,76,.2);color:var(–silver);
+padding:.25rem .85rem;cursor:pointer;transition:all .18s;
+clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);}
+.tab:hover,.tab.on{background:linear-gradient(135deg,var(–gold-d),var(–gold-l));color:var(–navy);border-color:var(–gold);}
+
+/* MAIN */
+main{max-width:1300px;margin:0 auto;padding:1.4rem 1rem 5rem;}
+.view{display:none;animation:up .3s ease;}
+.view.on{display:block;}
+@keyframes up{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* FORMAT BANNER */
+.format-banner{
+background:linear-gradient(135deg,rgba(19,64,160,.25),rgba(201,168,76,.08));
+border:1px solid rgba(201,168,76,.3);
+padding:.9rem 1rem;margin-bottom:1.3rem;
+display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;
+}
+.format-item{text-align:center;}
+.format-num{font-family:‘Bebas Neue’,sans-serif;font-size:1.8rem;letter-spacing:.08em;color:var(–gold);line-height:1;}
+.format-lbl{font-family:‘Barlow Condensed’,sans-serif;font-size:.68rem;letter-spacing:.18em;color:var(–silver);text-transform:uppercase;}
+
+/* CARD */
+.card{background:linear-gradient(145deg,rgba(11,26,58,.93),rgba(19,64,160,.14));
+border:1px solid rgba(201,168,76,.2);padding:1.2rem;position:relative;overflow:hidden;}
+.card::before{content:’’;position:absolute;top:0;left:0;right:0;height:2px;
+background:linear-gradient(90deg,transparent,var(–gold),transparent);}
+.card h2{font-family:‘Bebas Neue’,sans-serif;font-size:1.2rem;letter-spacing:.1em;color:var(–gold);margin-bottom:.85rem;}
+.sec-title{font-family:‘Bebas Neue’,sans-serif;font-size:1.45rem;letter-spacing:.12em;color:var(–gold);
+display:flex;align-items:center;gap:.5rem;margin-bottom:1.1rem;}
+.sec-title::after{content:’’;flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.4),transparent);margin-left:.4rem;}
+
+/* BUTTONS */
+.btn{font-family:‘Bebas Neue’,sans-serif;letter-spacing:.13em;font-size:.92rem;
+padding:.46rem 1.3rem;border:none;cursor:pointer;transition:all .18s;
+clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);}
+.btn-g{background:linear-gradient(135deg,var(–gold-d),var(–gold-l));color:var(–navy);}
+.btn-g:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.btn-o{background:none;border:1px solid var(–gold);color:var(–gold);}
+.btn-o:hover{background:rgba(201,168,76,.1);}
+.btn-s{font-size:.75rem;padding:.25rem .78rem;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);}
+
+/* FORMS */
+label{display:block;font-size:.68rem;letter-spacing:.2em;color:var(–silver);text-transform:uppercase;margin-bottom:.26rem;}
+input,select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.28);
+color:var(–white);padding:.5rem .7rem;font-family:‘Rajdhani’,sans-serif;font-size:.9rem;
+outline:none;transition:border-color .18s;border-radius:2px;}
+input:focus,select:focus{border-color:var(–gold);}
+select option{background:var(–navy3);}
+.fg{margin-bottom:.8rem;}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+@media(max-width:580px){.r2{grid-template-columns:1fr;}}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;}
+@media(max-width:700px){.setup-grid{grid-template-columns:1fr;}}
+
+/* TEAM LIST */
+.add-row{display:flex;gap:.4rem;margin-bottom:.65rem;}
+.add-row input:first-child{flex:1;}
+.add-row input:nth-child(2){width:50px;text-align:center;}
+.tlist{display:flex;flex-direction:column;gap:.3rem;max-height:300px;overflow-y:auto;padding-right:.3rem;}
+.tlist::-webkit-scrollbar{width:3px;}
+.tlist::-webkit-scrollbar-thumb{background:var(–gold-d);}
+.ti{display:flex;align-items:center;gap:.55rem;padding:.35rem .6rem;
+background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+border-radius:2px;animation:si .2s ease;}
+@keyframes si{from{opacity:0;transform:translateX(-5px);}to{opacity:1;transform:translateX(0);}}
+.ti:hover{border-color:rgba(201,168,76,.3);}
+.ti-f{font-size:1.15rem;width:1.6rem;text-align:center;flex-shrink:0;}
+.ti-n{flex:1;font-weight:600;font-size:.88rem;}
+.ti-rm{background:none;border:none;color:rgba(255,255,255,.2);cursor:pointer;font-size:.85rem;transition:color .18s;}
+.ti-rm:hover{color:var(–red);}
+.prog-wrap{margin-top:1rem;}
+.prog-lbl{display:flex;justify-content:space-between;font-size:.7rem;color:var(–silver);margin-bottom:.22rem;}
+.prog-bg{height:3px;background:rgba(255,255,255,.07);border-radius:2px;}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(–gold-d),var(–gold-l));border-radius:2px;transition:width .4s ease;}
+.ab{display:flex;gap:.55rem;margin-top:1.1rem;flex-wrap:wrap;}
+
+/* INFO BOX */
+.info-box{background:rgba(19,64,160,.12);border:1px solid rgba(201,168,76,.18);
+padding:.75rem 1rem;margin-bottom:.9rem;font-size:.83rem;color:var(–silver);line-height:1.5;border-radius:2px;}
+.info-box strong{color:var(–gold);}
+
+/* LEAGUE TABLE */
+.league-wrap{overflow-x:auto;}
+.league-table{width:100%;border-collapse:collapse;font-size:.84rem;min-width:580px;}
+.league-table thead tr{border-bottom:2px solid rgba(201,168,76,.3);}
+.league-table th{padding:.38rem .55rem;font-size:.6rem;letter-spacing:.16em;color:var(–silver);font-weight:400;text-transform:uppercase;text-align:center;}
+.league-table th.tl{text-align:left;}
+.league-table td{padding:.36rem .55rem;border-top:1px solid rgba(255,255,255,.04);text-align:center;font-weight:600;font-size:.86rem;}
+.league-table td.tl{text-align:left;}
+.league-table tr:hover td{background:rgba(255,255,255,.02);}
+.league-table tr.zone-out td{color:rgba(255,255,255,.38);}
+.rank-num{display:inline-flex;align-items:center;justify-content:center;
+width:21px;height:21px;font-size:.72rem;font-weight:700;border-radius:2px;margin-right:.28rem;}
+.rk-gold{background:rgba(201,168,76,.2);color:var(–gold);border:1px solid rgba(201,168,76,.35);}
+.rk-blue{background:rgba(85,153,255,.15);color:#7AAEFF;border:1px solid rgba(85,153,255,.3);}
+.rk-gray{background:rgba(255,255,255,.05);color:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.1);}
+.zone-bar{height:2px;}
+.zone-bar.zb-split{background:linear-gradient(90deg,var(–gold-d),transparent);}
+.zone-bar.zb-out{background:linear-gradient(90deg,rgba(224,53,53,.5),transparent);}
+.form-dots{display:flex;gap:2px;}
+.fd{width:9px;height:9px;border-radius:50%;}
+.fd-w{background:var(–green);}
+.fd-d{background:var(–gold-d);}
+.fd-l{background:var(–red);}
+.fd-e{background:rgba(255,255,255,.1);}
+
+/* LEGEND */
+.legend{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:.9rem;font-size:.76rem;}
+.leg-item{display:flex;align-items:center;gap:.32rem;color:var(–silver);}
+.leg-dot{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+
+/* MATCHDAY */
+.md-bar{display:flex;gap:.28rem;flex-wrap:wrap;margin-bottom:1.1rem;align-items:center;}
+.md-label{font-family:‘Bebas Neue’,sans-serif;font-size:.9rem;letter-spacing:.1em;color:var(–gold);margin-right:.28rem;}
+.md-btn{font-family:‘Bebas Neue’,sans-serif;font-size:.82rem;letter-spacing:.1em;
+background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.18);color:var(–silver);
+padding:.23rem .65rem;cursor:pointer;transition:all .18s;border-radius:2px;}
+.md-btn:hover,.md-btn.on{background:rgba(201,168,76,.1);border-color:var(–gold);color:var(–gold);}
+
+/* MATCHES */
+.ml{display:flex;flex-direction:column;gap:.5rem;}
+.mc{background:linear-gradient(135deg,rgba(11,26,58,.88),rgba(19,64,160,.14));
+border:1px solid rgba(201,168,76,.13);padding:.78rem 1rem;
+display:grid;grid-template-columns:1fr 120px 1fr;align-items:center;gap:.65rem;
+transition:border-color .18s;position:relative;overflow:hidden;}
+.mc:hover{border-color:rgba(201,168,76,.32);}
+.mc.played::before{content:’’;position:absolute;top:0;left:0;width:3px;height:100%;background:var(–green);}
+.mc.pend::before{content:’’;position:absolute;top:0;left:0;width:3px;height:100%;background:rgba(201,168,76,.35);}
+.mt{display:flex;align-items:center;gap:.4rem;font-weight:700;font-size:.86rem;}
+.mt.away{justify-content:flex-end;}
+.mflg{font-size:1.1rem;flex-shrink:0;}
+.mctr{text-align:center;}
+.mscore{font-family:‘Bebas Neue’,sans-serif;font-size:1.55rem;letter-spacing:.08em;color:var(–gold);line-height:1;}
+.mmeta{font-size:.6rem;letter-spacing:.15em;color:var(–silver);text-transform:uppercase;margin-top:.1rem;}
+.srow{display:flex;align-items:center;justify-content:center;gap:.3rem;}
+.sinp{width:38px;text-align:center;font-family:‘Bebas Neue’,sans-serif;font-size:1.3rem;
+background:rgba(255,255,255,.07);border:1px solid rgba(201,168,76,.38);color:var(–gold-l);
+padding:.1rem;border-radius:2px;}
+.ssep{font-family:‘Bebas Neue’,sans-serif;font-size:1.3rem;color:var(–silver);}
+.bdg{display:inline-block;font-family:‘Barlow Condensed’,sans-serif;font-size:.6rem;
+letter-spacing:.1em;text-transform:uppercase;padding:.07rem .4rem;border-radius:2px;}
+.bdg-gr{background:rgba(39,201,106,.11);color:var(–green);border:1px solid rgba(39,201,106,.22);}
+.bdg-g{background:rgba(201,168,76,.14);color:var(–gold);border:1px solid rgba(201,168,76,.25);}
+.bdg-z{background:rgba(255,255,255,.05);color:var(–silver);border:1px solid rgba(255,255,255,.1);}
+@media(max-width:500px){.mc{grid-template-columns:1fr;}.mt.away{justify-content:flex-start;}.mctr{text-align:left;}}
+
+/* DONE BANNER */
+.done-b{background:rgba(39,201,106,.08);border:1px solid rgba(39,201,106,.28);
+padding:.65rem 1rem;margin-bottom:1rem;font-size:.88rem;color:var(–green);text-align:center;border-radius:2px;}
+
+/* KO */
+.ko-stage{margin-bottom:2rem;}
+.ko-stg-title{font-family:‘Bebas Neue’,sans-serif;font-size:1.15rem;letter-spacing:.2em;color:var(–gold);
+text-align:center;margin-bottom:1rem;}
+.ko-stg-title em{color:var(–gold-d);font-style:normal;font-size:.7rem;margin:0 .4rem;}
+.ko-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:.7rem;}
+.km{background:linear-gradient(160deg,rgba(11,26,58,.95),rgba(19,64,160,.2));
+border:1px solid rgba(201,168,76,.17);padding:.6rem .8rem;min-width:200px;max-width:240px;}
+.km:hover{border-color:rgba(201,168,76,.4);}
+.kt{display:flex;align-items:center;justify-content:space-between;padding:.3rem 0;
+font-weight:600;font-size:.83rem;border-bottom:1px solid rgba(255,255,255,.05);}
+.kt:last-of-type{border-bottom:none;}
+.kt.win{color:var(–gold-l);}
+.kt.los{color:rgba(255,255,255,.22);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.1);}
+.kt.tbdt{color:rgba(255,255,255,.16);font-style:italic;}
+.ks{font-family:‘Bebas Neue’,sans-serif;font-size:1.05rem;color:var(–gold);min-width:.9rem;text-align:right;}
+.ks.tbds{color:rgba(255,255,255,.1);font-size:.72rem;}
+.ka{margin-top:.38rem;display:flex;gap:.28rem;justify-content:center;flex-wrap:wrap;}
+.ksrow{display:flex;align-items:center;justify-content:center;gap:.28rem;margin:.3rem 0;}
+.pf{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:1.1rem;}
+.pb{font-family:‘Rajdhani’,sans-serif;font-weight:600;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;
+background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.17);color:var(–silver);
+padding:.24rem .72rem;cursor:pointer;transition:all .18s;border-radius:2px;}
+.pb:hover,.pb.on{background:rgba(201,168,76,.1);border-color:var(–gold);color:var(–gold);}
+
+/* CHAMPION */
+#champ{display:none;text-align:center;padding:3rem 1rem;animation:up .6s ease;}
+.trophy{font-size:5rem;display:block;margin:0 auto 1rem;
+animation:fl 3s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(201,168,76,.75));}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-16px) rotate(3deg);}}
+.champ-n{font-family:‘Bebas Neue’,sans-serif;font-size:clamp(2rem,8vw,5rem);letter-spacing:.18em;
+background:linear-gradient(135deg,var(–gold-d),var(–gold-l),var(–gold));
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.champ-s{font-family:‘Barlow Condensed’,sans-serif;font-size:.9rem;letter-spacing:.35em;color:var(–silver);margin-top:.3rem;}
+.champ-brand{font-family:‘Barlow Condensed’,sans-serif;font-size:.7rem;letter-spacing:.3em;
+color:rgba(201,168,76,.4);margin-top:.5rem;}
+
+/* CONFETTI */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:999;}
+.cp{position:absolute;top:-10px;animation:cf linear infinite;}
+@keyframes cf{0%{transform:translateY(0) rotate(0deg);opacity:1;}100%{transform:translateY(105vh) rotate(720deg);opacity:0;}}
+
+/* FOOTER */
+footer{
+position:fixed;bottom:0;left:0;right:0;z-index:100;
+background:rgba(4,9,26,.95);border-top:1px solid rgba(201,168,76,.15);
+padding:.4rem 1rem;text-align:center;
+font-family:‘Barlow Condensed’,sans-serif;font-size:.65rem;letter-spacing:.2em;
+color:rgba(201,168,76,.4);text-transform:uppercase;
+}
+
+.msg{text-align:center;padding:3rem;color:var(–silver);font-size:.92rem;}
+.notif{position:fixed;bottom:3.5rem;right:1rem;background:rgba(39,201,106,.15);
+border:1px solid rgba(39,201,106,.4);color:var(–green);
+padding:.55rem 1rem;font-family:‘Rajdhani’,sans-serif;font-size:.85rem;
+border-radius:3px;z-index:500;animation:up .3s ease;}
+</style>
+
+</head>
+<body>
+<div id="stars"></div>
+<div id="confetti"></div>
+<div id="app">
+
+<header>
+  <div class="tmb-brand">
+    <div class="tmb-logo">TMB</div>
+    <div class="tmb-title-wrap">
+      <h1>TMB Sports Tech</h1>
+      <div class="tmb-sub-brand">by Thierno Madjou Bah</div>
+    </div>
+  </div>
+  <div class="app-title">⚽ Football Tournament Manager · Champions League 2026</div>
+  <div style="display:flex;justify-content:center;gap:.5rem;margin-bottom:.4rem;flex-wrap:wrap;">
+    <span id="free-badge" style="display:inline-flex;align-items:center;gap:.3rem;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.15em;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:var(--silver);padding:.18rem .6rem;border-radius:2px;text-transform:uppercase;">🆓 Gratuit · 16 équipes max · <button onclick="showPremiumModal()" style="background:linear-gradient(135deg,var(--gold-d),var(--gold-l));color:var(--navy);border:none;font-family:'Bebas Neue',sans-serif;font-size:.7rem;letter-spacing:.1em;padding:.1rem .5rem;cursor:pointer;margin-left:.2rem;">Passer Premium</button></span>
+    <span id="premium-badge" style="display:none;align-items:center;gap:.3rem;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.15em;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);color:var(--gold);padding:.18rem .6rem;border-radius:2px;text-transform:uppercase;">⭐ Premium · Accès complet</span>
+  </div>
+  <nav class="tabs">
+    <button class="tab on" data-v="setup">⚙ Config</button>
+    <button class="tab" data-v="classement">📊 Classement</button>
+    <button class="tab" data-v="matchs">📅 Journées</button>
+    <button class="tab" data-v="ko">🏆 Finale</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- SETUP -->
+
+<div id="view-setup" class="view on">
+  <div class="format-banner">
+    <div class="format-item"><div class="format-num">36</div><div class="format-lbl">Équipes</div></div>
+    <div class="format-item"><div class="format-num">8</div><div class="format-lbl">Matchs / équipe</div></div>
+    <div class="format-item"><div class="format-num">8</div><div class="format-lbl">→ 8es directs</div></div>
+    <div class="format-item"><div class="format-num">16</div><div class="format-lbl">→ Barrages</div></div>
+    <div class="format-item"><div class="format-num">12</div><div class="format-lbl">Éliminés</div></div>
+  </div>
+  <div class="setup-grid">
+    <div class="card">
+      <h2>⚙ Paramètres</h2>
+      <div class="r2">
+        <div class="fg"><label>Nombre d'équipes</label>
+          <select id="c-nt">
+            <option value="16">16 équipes</option>
+            <option value="24">24 équipes</option>
+            <option value="32">32 équipes</option>
+            <option value="36" selected>36 équipes (officiel)</option>
+          </select>
+        </div>
+        <div class="fg"><label>Matchs par équipe</label>
+          <select id="c-mp">
+            <option value="4">4 matchs</option>
+            <option value="6">6 matchs</option>
+            <option value="8" selected>8 matchs (officiel)</option>
+          </select>
+        </div>
+      </div>
+      <div class="r2">
+        <div class="fg"><label>Top directs 8es</label>
+          <select id="c-d8"><option value="4">Top 4</option><option value="8" selected>Top 8</option></select>
+        </div>
+        <div class="fg"><label>Équipes barrages</label>
+          <select id="c-bp"><option value="8">8 équipes</option><option value="16" selected>16 équipes</option></select>
+        </div>
+      </div>
+      <div class="info-box">
+        <strong>📋 Nouveau format officiel :</strong> Une seule ligue de <strong>36 clubs</strong>. Chaque équipe joue <strong>8 matchs</strong> différents. Top 8 → <strong>8es directs</strong>. Places 9-24 → <strong>Barrages</strong>.
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-lbl"><span>Équipes ajoutées</span><span id="prog-txt">0 / 36</span></div>
+        <div class="prog-bg"><div class="prog-bar" id="prog-bar" style="width:0%"></div></div>
+      </div>
+      <div class="ab">
+        <button class="btn btn-g" onclick="generate()">🚀 Générer le tournoi</button>
+        <button class="btn btn-o" onclick="loadDefault()">⚡ 36 clubs officiels</button>
+        <button class="btn btn-o btn-s" onclick="resetAll()" style="color:var(--red);border-color:var(--red)">🗑 Reset</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>👥 Équipes · <span id="tc">0</span></h2>
+      <div class="add-row">
+        <input type="text" id="inp-n" placeholder="Nom de l'équipe..." maxlength="26" onkeydown="if(event.key==='Enter')addTeam()">
+        <input type="text" id="inp-f" placeholder="🏴" maxlength="4" style="text-align:center">
+        <button class="btn btn-g btn-s" onclick="addTeam()">+ Ajouter</button>
+      </div>
+      <div class="tlist" id="tlist"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CLASSEMENT -->
+
+<div id="view-classement" class="view">
+  <div class="sec-title">📊 Classement Général</div>
+  <div class="legend">
+    <div class="leg-item"><div class="leg-dot" style="background:var(--gold)"></div><span>Top 8 → 8es directs</span></div>
+    <div class="leg-item"><div class="leg-dot" style="background:#5599FF"></div><span>9e-24e → Barrages</span></div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--red);opacity:.5"></div><span>25e-36e → Éliminés</span></div>
+  </div>
+  <div class="card" style="padding:.5rem">
+    <div class="league-wrap">
+      <table class="league-table" id="league-tbl">
+        <thead><tr>
+          <th class="tl">#</th><th class="tl">Équipe</th>
+          <th>MJ</th><th>V</th><th>N</th><th>D</th><th>BP</th><th>BC</th><th>DB</th><th>Pts</th><th>Forme</th>
+        </tr></thead>
+        <tbody id="league-body">
+          <tr><td colspan="11" class="msg">Génère le tournoi d'abord !</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- MATCHS -->
+
+<div id="view-matchs" class="view">
+  <div class="sec-title">📅 Journées</div>
+  <div class="md-bar" id="md-bar"><span class="md-label">Journée :</span></div>
+  <div id="done-b" class="done-b" style="display:none">
+    ✅ Phase terminée ! <button class="btn btn-g btn-s" style="margin-left:.6rem" onclick="showView('ko')">Phase finale →</button>
+  </div>
+  <div class="ml" id="mlist"><div class="msg">Génère le tournoi d'abord !</div></div>
+</div>
+
+<!-- KO -->
+
+<div id="view-ko" class="view">
+  <div class="sec-title">🏆 Phase Finale</div>
+  <div class="pf" id="ko-filters"></div>
+  <div id="ko-cont"><div class="msg">Complète la phase championnat d'abord !</div></div>
+  <div id="champ">
+    <span class="trophy">🏆</span>
+    <div class="champ-n" id="champ-name"></div>
+    <div class="champ-s">Champion · Football Tournament 2026</div>
+    <div class="champ-brand">TMB Sports Tech · by Thierno Madjou Bah</div>
+    <div style="margin-top:2rem"><button class="btn btn-g" onclick="resetAll()">🔄 Nouveau tournoi</button></div>
+  </div>
+</div>
+
+</main>
+
+<footer>© TMB Sports Tech · Thierno Madjou Bah · Football Tournament Manager 2026</footer>
+
+<!-- POPUP BIENVENUE -->
+
+<div id="popup-overlay" style="position:fixed;inset:0;background:rgba(4,9,26,.92);z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(10px);">
+  <div style="background:linear-gradient(145deg,rgba(11,26,58,.98),rgba(19,64,160,.25));border:1px solid rgba(201,168,76,.4);max-width:420px;width:100%;position:relative;overflow:hidden;">
+    <div style="height:3px;background:linear-gradient(90deg,var(--gold-d),var(--gold-l),var(--gold-d));"></div>
+    <div style="padding:1.8rem 1.5rem;text-align:center;">
+
+```
+  <!-- LOGO -->
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.2em;background:linear-gradient(135deg,var(--gold-d),var(--gold-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.2rem;">TMB Sports Tech</div>
+  <div style="font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:.3em;color:var(--silver);margin-bottom:1.5rem;">by Thierno Madjou Bah</div>
+  
+  <!-- EMOJI FOOT -->
+  <div style="font-size:3rem;margin-bottom:1rem;">⚽🏆</div>
+  
+  <!-- MESSAGE PRINCIPAL -->
+  <div style="font-family:'Rajdhani',sans-serif;font-size:1.05rem;font-weight:700;color:var(--white);line-height:1.6;margin-bottom:1.2rem;">
+    Bienvenue sur <span style="color:var(--gold)">Football Tournament Manager</span> — l'application officielle du nouveau format Champions League 2026 !
+  </div>
+
+  <!-- DEUX CHOIX -->
+  <div style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.3rem;">
+    
+    <!-- BOUTON UTILISER -->
+    <button onclick="closePopup()" style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.13em;background:linear-gradient(135deg,var(--gold-d),var(--gold-l));color:var(--navy);border:none;padding:.7rem 1.5rem;cursor:pointer;width:100%;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);">
+      🚀 Utiliser l'application
+    </button>
+
+    <!-- MESSAGE ABONNEMENT -->
+    <div style="background:rgba(19,64,160,.2);border:1px solid rgba(201,168,76,.2);padding:1rem;border-radius:2px;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.12em;color:var(--gold);margin-bottom:.6rem;">📲 Tu veux en savoir plus ?</div>
+      <div style="font-family:'Rajdhani',sans-serif;font-size:.88rem;color:var(--silver);line-height:1.6;margin-bottom:.9rem;">
+        Retrouve-moi sur mes chaînes pour des tutoriels, des tournois en direct et toutes les nouveautés de l'app !<br><br>
+        <strong style="color:var(--white);">N'oublie pas de t'abonner ! 🔔</strong>
+      </div>
+      
+      <!-- LIENS RÉSEAUX -->
+      <div style="display:flex;flex-direction:column;gap:.4rem;">
+        <a href="https://www.tiktok.com/@tmbsportstech" target="_blank" style="display:flex;align-items:center;gap:.6rem;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);padding:.45rem .8rem;text-decoration:none;color:var(--white);font-family:'Rajdhani',sans-serif;font-size:.88rem;font-weight:600;border-radius:2px;">
+          <span style="font-size:1.2rem;">📱</span> TikTok — @tmbsportstech
+        </a>
+        <a href="https://www.instagram.com/tmb.sports.tech" target="_blank" style="display:flex;align-items:center;gap:.6rem;background:rgba(131,58,180,.15);border:1px solid rgba(131,58,180,.3);padding:.45rem .8rem;text-decoration:none;color:var(--white);font-family:'Rajdhani',sans-serif;font-size:.88rem;font-weight:600;border-radius:2px;">
+          <span style="font-size:1.2rem;">📸</span> Instagram — @tmb.sports.tech
+        </a>
+        <a href="https://www.youtube.com/@TMBSportsTech" target="_blank" style="display:flex;align-items:center;gap:.6rem;background:rgba(255,0,0,.12);border:1px solid rgba(255,0,0,.25);padding:.45rem .8rem;text-decoration:none;color:var(--white);font-family:'Rajdhani',sans-serif;font-size:.88rem;font-weight:600;border-radius:2px;">
+          <span style="font-size:1.2rem;">▶️</span> YouTube — @TMBSportsTech
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PETIT TEXTE -->
+  <div style="font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.18em;color:rgba(255,255,255,.25);text-transform:uppercase;">
+    © 2026 TMB Sports Tech · Thierno Madjou Bah
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<script>
+function closePopup(){
+  document.getElementById('popup-overlay').style.display='none';
+}
+
+/* PREMIUM */
+var isPremium=false;
+var PREMIUM_CODE='TMB2026PRO';
+function checkPremium(){
+  try{isPremium=localStorage.getItem('tmb_premium')==='true';}catch(e){}
+  updatePremiumUI();
+}
+function updatePremiumUI(){
+  var b=document.getElementById('premium-badge');
+  if(b)b.style.display=isPremium?'inline-flex':'none';
+  var f=document.getElementById('free-badge');
+  if(f)f.style.display=isPremium?'none':'inline-flex';
+}
+function showPremiumModal(){
+  document.getElementById('premium-modal').style.display='flex';
+}
+function closePremiumModal(){
+  document.getElementById('premium-modal').style.display='none';
+}
+function activatePremium(){
+  var inp=document.getElementById('pcode');if(!inp)return;
+  if(inp.value.trim().toUpperCase()===PREMIUM_CODE){
+    isPremium=true;
+    try{localStorage.setItem('tmb_premium','true');}catch(e){}
+    closePremiumModal();updatePremiumUI();
+    showNotif('✅ Premium activé ! 36 équipes débloquées 🎉');
+  } else {alert('Code incorrect ! Contacte @TMBSportsTech pour obtenir ton code.');}
+}
+function showNotif(msg){
+  var n=document.createElement('div');n.className='notif';n.textContent=msg;
+  document.body.appendChild(n);setTimeout(function(){n.remove();},3500);
+}
+checkPremium();
+</script>
+
+</div>
+
+<script>
+/* STARS */
+(function(){
+  var sf=document.getElementById('stars');
+  for(var i=0;i<90;i++){
+    var el=document.createElement('div');el.className='s';
+    var sz=Math.random()*2+.4;
+    el.style.cssText='width:'+sz+'px;height:'+sz+'px;top:'+Math.random()*100+'%;left:'+Math.random()*100+'%;--o:'+(Math.random()*.5+.12)+';--d:'+(Math.random()*4+2)+'s;animation-delay:'+(Math.random()*5)+'s;';
+    sf.appendChild(el);
+  }
+})();
+
+/* STATE */
+var ST={teams:[],matches:[],km:[],form:{},gen:false,curMD:1,koPhase:'playoff',champ:null,_stats:{}};
+var SAVE_KEY='tmb_sports_tech_2026';
+
+/* SAVE / LOAD */
+function save(){
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify({
+    teams:ST.teams,matches:ST.matches,km:ST.km,form:ST.form,
+    gen:ST.gen,curMD:ST.curMD,koPhase:ST.koPhase,champ:ST.champ,_stats:ST._stats
+  }));}catch(e){}
+}
+function load(){
+  try{
+    var raw=localStorage.getItem(SAVE_KEY);
+    if(!raw)return false;
+    var d=JSON.parse(raw);
+    ST.teams=d.teams||[];ST.matches=d.matches||[];ST.km=d.km||[];
+    ST.form=d.form||{};ST.gen=d.gen||false;ST.curMD=d.curMD||1;
+    ST.koPhase=d.koPhase||'playoff';ST.champ=d.champ||null;ST._stats=d._stats||{};
+    return ST.gen;
+  }catch(e){return false;}
+}
+function restoreUI(){
+  renderTeams();
+  if(!ST.gen)return;
+  recalc();renderLeague();renderMDBar();renderMatchday(ST.curMD);
+  var allDone=ST.matches.length>0&&ST.matches.every(function(m){return m.played;});
+  if(allDone){ge('done-b').style.display='block';}
+  if(ST.km.length>0){renderKOFilters();renderKO(ST.koPhase);}
+  if(ST.champ){
+    ge('champ-name').textContent=(ST.champ.flag?ST.champ.flag+' ':'')+ST.champ.name;
+    ge('champ').style.display='block';
+  }
+}
+
+/* TEAMS */
+var TEAMS=[
+  {n:'Real Madrid',f:'🇪🇸'},{n:'Manchester City',f:'🏴󠁧󠁢󠁥󠁮󠁧󠁿'},{n:'Bayern Munich',f:'🇩🇪'},{n:'PSG',f:'🇫🇷'},
+  {n:'Liverpool',f:'🏴󠁧󠁢󠁥󠁮󠁧󠁿'},{n:'FC Barcelone',f:'🇪🇸'},{n:'Inter Milan',f:'🇮🇹'},{n:'Chelsea',f:'🏴󠁧󠁢󠁥󠁮󠁧󠁿'},
+  {n:'Atletico Madrid',f:'🇪🇸'},{n:'Dortmund',f:'🇩🇪'},{n:'AC Milan',f:'🇮🇹'},{n:'Arsenal',f:'🏴󠁧󠁢󠁥󠁮󠁧󠁿'},
+  {n:'Porto',f:'🇵🇹'},{n:'Ajax',f:'🇳🇱'},{n:'Benfica',f:'🇵🇹'},{n:'Juventus',f:'🇮🇹'},
+  {n:'Napoli',f:'🇮🇹'},{n:'Seville',f:'🇪🇸'},{n:'Leipzig',f:'🇩🇪'},{n:'Celtic',f:'🏴󠁧󠁢󠁳󠁣󠁴󠁿'},
+  {n:'Leverkusen',f:'🇩🇪'},{n:'PSV',f:'🇳🇱'},{n:'Shakhtar',f:'🇺🇦'},{n:'Galatasaray',f:'🇹🇷'},
+  {n:'Sporting CP',f:'🇵🇹'},{n:'Lazio',f:'🇮🇹'},{n:'Feyenoord',f:'🇳🇱'},{n:'Braga',f:'🇵🇹'},
+  {n:'Salzburg',f:'🇦🇹'},{n:'Fenerbahce',f:'🇹🇷'},{n:'Copenhagen',f:'🇩🇰'},{n:'Young Boys',f:'🇨🇭'},
+  {n:'Aston Villa',f:'🏴󠁧󠁢󠁥󠁮󠁧󠁿'},{n:'Monaco',f:'🇫🇷'},{n:'Brest',f:'🇫🇷'},{n:'Club Bruges',f:'🇧🇪'}
+];
+
+function uid(){return Math.random().toString(36).substr(2,9);}
+function shuf(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function ge(id){return document.getElementById(id);}
+function cg(id){return document.getElementById('c-'+id);}
+
+/* NAV */
+document.querySelectorAll('.tab').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on');
+    document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on');});
+    ge('view-'+b.dataset.v).classList.add('on');
+  });
+});
+function showView(v){
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);});
+  document.querySelectorAll('.view').forEach(function(el){el.classList.remove('on');});
+  ge('view-'+v).classList.add('on');
+}
+
+function loadDefault(){
+  var nt=parseInt(cg('nt').value);
+  if(nt>16&&!isPremium){showPremiumModal();return;}
+  ST.teams=TEAMS.slice(0,nt).map(function(t){return{id:uid(),name:t.n,flag:t.f};});
+  renderTeams();
+}
+function addTeam(){
+  var ni=ge('inp-n'),fi=ge('inp-f');
+  var name=ni.value.trim();if(!name)return;
+  ST.teams.push({id:uid(),name:name,flag:fi.value||'🏳'});
+  ni.value='';fi.value='';ni.focus();renderTeams();
+}
+function rmTeam(id){ST.teams=ST.teams.filter(function(t){return t.id!==id;});renderTeams();}
+function renderTeams(){
+  var nt=parseInt(cg('nt').value);
+  var pct=Math.min(100,ST.teams.length/nt*100);
+  ge('tc').textContent=ST.teams.length;
+  ge('prog-bar').style.width=pct+'%';
+  ge('prog-txt').textContent=ST.teams.length+' / '+nt;
+  var list=ge('tlist');
+  if(!ST.teams.length){list.innerHTML='<div style="color:var(--silver);text-align:center;padding:.8rem;font-size:.83rem">Aucune équipe</div>';return;}
+  list.innerHTML=ST.teams.map(function(t,i){
+    return '<div class="ti"><span class="ti-f">'+t.flag+'</span><span class="ti-n">'+t.name+'</span>'+
+      '<span style="font-size:.68rem;color:var(--silver)">#'+(i+1)+'</span>'+
+      '<button class="ti-rm" onclick="rmTeam(\''+t.id+'\')">✕</button></div>';
+  }).join('');
+}
+cg('nt').addEventListener('change',renderTeams);
+renderTeams();
+
+/* GENERATE */
+function generate(){
+  var nt=parseInt(cg('nt').value),mp=parseInt(cg('mp').value);
+  if(nt>16&&!isPremium){showPremiumModal();return;}
+  if(ST.teams.length<nt){alert('Il faut '+nt+' équipes ! ('+ST.teams.length+' actuellement)');return;}
+  ST.teams=shuf(ST.teams).slice(0,nt);
+  ST.matches=buildSchedule(ST.teams,mp);
+  ST.km=[];ST.form={};ST.champ=null;ST.gen=true;ST.curMD=1;ST._stats={};
+  ST.teams.forEach(function(t){ST.form[t.id]=[];});
+  recalc();renderLeague();renderMDBar();renderMatchday(1);
+  ge('ko-cont').innerHTML='<div class="msg">Complète la phase championnat d\'abord !</div>';
+  ge('champ').style.display='none';ge('ko-filters').innerHTML='';ge('done-b').style.display='none';
+  save();showView('classement');
+}
+
+function buildSchedule(teams,mp){
+  var matches=[],n=teams.length;
+  var assigned={};teams.forEach(function(t){assigned[t.id]=new Set();});
+  var allPairs=[];
+  for(var i=0;i<n;i++)for(var j=i+1;j<n;j++)allPairs.push([teams[i],teams[j]]);
+  allPairs=shuf(allPairs);
+  var teamCount={};teams.forEach(function(t){teamCount[t.id]=0;});
+  var used=[];
+  allPairs.forEach(function(pair){
+    var a=pair[0],b=pair[1];
+    if(teamCount[a.id]<mp&&teamCount[b.id]<mp&&!assigned[a.id].has(b.id)){
+      assigned[a.id].add(b.id);assigned[b.id].add(a.id);
+      teamCount[a.id]++;teamCount[b.id]++;used.push(pair);
+    }
+  });
+  var perMD=Math.ceil(used.length/mp);
+  used.forEach(function(pair,idx){
+    matches.push({id:uid(),phase:'league',home:pair[0],away:pair[1],
+      hs:null,as:null,played:false,round:Math.floor(idx/perMD)+1});
+  });
+  return matches;
+}
+
+/* RECALC */
+function recalc(){
+  var stats={};
+  ST.teams.forEach(function(t){stats[t.id]={id:t.id,name:t.name,flag:t.flag,pts:0,w:0,d:0,l:0,gf:0,ga:0,mp:0};});
+  ST.form={};ST.teams.forEach(function(t){ST.form[t.id]=[];});
+  ST.matches.filter(function(m){return m.played;}).forEach(function(m){
+    var h=stats[m.home.id],a=stats[m.away.id];if(!h||!a)return;
+    h.gf+=m.hs;h.ga+=m.as;h.mp++;a.gf+=m.as;a.ga+=m.hs;a.mp++;
+    if(m.hs>m.as){h.w++;h.pts+=3;a.l++;ST.form[m.home.id].push('W');ST.form[m.away.id].push('L');}
+    else if(m.hs<m.as){a.w++;a.pts+=3;h.l++;ST.form[m.away.id].push('W');ST.form[m.home.id].push('L');}
+    else{h.d++;h.pts++;a.d++;a.pts++;ST.form[m.home.id].push('D');ST.form[m.away.id].push('D');}
+  });
+  ST._stats=stats;
+}
+
+function getSorted(){
+  return Object.values(ST._stats||{}).sort(function(a,b){
+    if(b.pts!==a.pts)return b.pts-a.pts;
+    var da=a.gf-a.ga,db=b.gf-b.ga;
+    if(db!==da)return db-da;return b.gf-a.gf;
+  });
+}
+
+/* RENDER LEAGUE */
+function renderLeague(){
+  var d8=parseInt(cg('d8').value),bp=parseInt(cg('bp').value);
+  var sorted=getSorted(),tbody=ge('league-body');
+  if(!sorted.length){tbody.innerHTML='<tr><td colspan="11" class="msg">Génère le tournoi d\'abord !</td></tr>';return;}
+  var rows='';
+  sorted.forEach(function(t,i){
+    var rank=i+1;
+    var cls=rank<=d8?'zone-r16':rank<=d8+bp?'zone-playoff':'zone-out';
+    var rkCls=rank<=d8?'rk-gold':rank<=d8+bp?'rk-blue':'rk-gray';
+    var db=t.gf-t.ga,dbStr=(db>0?'+':'')+db;
+    var form=ST.form[t.id]?ST.form[t.id].slice(-5):[];
+    var formHtml='<div class="form-dots">'+[0,1,2,3,4].map(function(j){
+      var r=form[j];return '<div class="fd '+(r==='W'?'fd-w':r==='D'?'fd-d':r==='L'?'fd-l':'fd-e')+'"></div>';
+    }).join('')+'</div>';
+    var sep='';
+    if(rank===d8+1)sep='<tr><td colspan="11"><div class="zone-bar zb-split"></div></td></tr>';
+    if(rank===d8+bp+1)sep+='<tr><td colspan="11"><div class="zone-bar zb-out"></div></td></tr>';
+    rows+=sep+'<tr class="'+cls+'">'+
+      '<td class="tl"><span class="rank-num '+rkCls+'">'+rank+'</span></td>'+
+      '<td class="tl">'+t.flag+' '+t.name+'</td>'+
+      '<td>'+t.mp+'</td><td>'+t.w+'</td><td>'+t.d+'</td><td>'+t.l+'</td>'+
+      '<td>'+t.gf+'</td><td>'+t.ga+'</td>'+
+      '<td style="color:'+(db>=0?'var(--green)':'var(--red)')+'">'+dbStr+'</td>'+
+      '<td style="font-weight:700;color:var(--gold-l)">'+t.pts+'</td>'+
+      '<td>'+formHtml+'</td></tr>';
+  });
+  tbody.innerHTML=rows;
+}
+
+/* MATCHDAY */
+function renderMDBar(){
+  var maxMD=Math.max.apply(null,ST.matches.map(function(m){return m.round;}));
+  var bar=ge('md-bar'),btns='<span class="md-label">Journée :</span>';
+  for(var i=1;i<=maxMD;i++){
+    (function(md){btns+='<button class="md-btn '+(ST.curMD===md?'on':'')+'" onclick="renderMatchday('+md+')">J'+md+'</button>';})(i);
+  }
+  btns+='<button class="btn btn-o btn-s" style="margin-left:.5rem" onclick="autoFill()">🎲 Simuler tout</button>';
+  bar.innerHTML=btns;
+}
+function renderMatchday(md){
+  ST.curMD=md;renderMDBar();
+  var ms=ST.matches.filter(function(m){return m.round===md;});
+  var allDone=ST.matches.length>0&&ST.matches.every(function(m){return m.played;});
+  ge('done-b').style.display=allDone?'block':'none';
+  ge('mlist').innerHTML=ms.map(mCard).join('');
+}
+
+function mCard(m){
+  if(m.played)return '<div class="mc played">'+
+    '<div class="mt"><span class="mflg">'+m.home.flag+'</span>'+m.home.name+'</div>'+
+    '<div class="mctr"><div class="mscore">'+m.hs+' - '+m.as+'</div>'+
+    '<div class="mmeta"><span class="bdg bdg-gr">Terminé</span></div>'+
+    '<button class="btn btn-o btn-s" style="margin-top:.3rem" onclick="resetM(\''+m.id+'\')">✏ Modifier</button></div>'+
+    '<div class="mt away">'+m.away.name+'<span class="mflg" style="margin-left:.35rem">'+m.away.flag+'</span></div></div>';
+  return '<div class="mc pend">'+
+    '<div class="mt"><span class="mflg">'+m.home.flag+'</span>'+m.home.name+'</div>'+
+    '<div class="mctr"><div class="srow">'+
+    '<input class="sinp" type="number" min="0" max="20" id="hs-'+m.id+'" placeholder="0">'+
+    '<span class="ssep">—</span>'+
+    '<input class="sinp" type="number" min="0" max="20" id="as-'+m.id+'" placeholder="0"></div>'+
+    '<button class="btn btn-g btn-s" style="margin-top:.38rem;width:100%" onclick="saveM(\''+m.id+'\')">✔ Enregistrer</button></div>'+
+    '<div class="mt away">'+m.away.name+'<span class="mflg" style="margin-left:.35rem">'+m.away.flag+'</span></div></div>';
+}
+
+function saveM(id){
+  var m=ST.matches.find(function(x){return x.id===id;});if(!m)return;
+  var hel=ge('hs-'+id),ael=ge('as-'+id);if(!hel||!ael)return;
+  var hs=parseInt(hel.value),as=parseInt(ael.value);
+  if(isNaN(hs)||isNaN(as)){alert('Score invalide !');return;}
+  m.hs=hs;m.as=as;m.played=true;
+  recalc();renderLeague();
+  if(ST.matches.every(function(x){return x.played;}))genKO();
+  save();renderMatchday(ST.curMD);
+}
+function resetM(id){
+  var m=ST.matches.find(function(x){return x.id===id;});if(!m)return;
+  m.played=false;m.hs=null;m.as=null;
+  recalc();renderLeague();save();renderMatchday(ST.curMD);
+}
+function autoFill(){
+  if(!confirm('Simuler automatiquement tous les matchs restants ?'))return;
+  ST.matches.filter(function(m){return !m.played;}).forEach(function(m){
+    m.hs=Math.floor(Math.random()*5);m.as=Math.floor(Math.random()*5);m.played=true;
+  });
+  recalc();renderLeague();if(ST.matches.every(function(x){return x.played;}))genKO();
+  save();renderMatchday(ST.curMD);
+}
+
+/* KO */
+var KO_ORD=['playoff','r16','qf','sf','f'];
+var KO_LABELS={playoff:'Barrages',r16:'8es de Finale',qf:'Quarts de Finale',sf:'Demi-finales',f:'Finale'};
+
+function genKO(){
+  var d8=parseInt(cg('d8').value),bp=parseInt(cg('bp').value);
+  var sorted=getSorted();
+  var direct=shuf(sorted.slice(0,d8));
+  var playoffSorted=sorted.slice(d8,d8+bp);
+  ST.km=[];
+  var half=playoffSorted.length/2;
+  for(var i=0;i<half;i++){
+    ST.km.push({id:uid(),phase:'playoff',
+      home:Object.assign({},playoffSorted[i]),
+      away:Object.assign({},playoffSorted[playoffSorted.length-1-i]),
+      hs:null,as:null,played:false,round:1,slot:i});
+  }
+  for(var i=0;i<direct.length;i++){
+    ST.km.push({id:uid(),phase:'r16',
+      home:Object.assign({},direct[i]),
+      away:{id:'tbd',name:'Vainqueur barrage '+(i+1),flag:''},
+      hs:null,as:null,played:false,round:1,slot:i});
+  }
+  for(var i=0;i<4;i++){
+    ST.km.push({id:uid(),phase:'qf',
+      home:{id:'tbd',name:'Vainqueur 8e '+(i*2+1),flag:''},
+      away:{id:'tbd',name:'Vainqueur 8e '+(i*2+2),flag:''},
+      hs:null,as:null,played:false,round:1,slot:i});
+  }
+  for(var i=0;i<2;i++){
+    ST.km.push({id:uid(),phase:'sf',
+      home:{id:'tbd',name:'Vainqueur QF '+(i*2+1),flag:''},
+      away:{id:'tbd',name:'Vainqueur QF '+(i*2+2),flag:''},
+      hs:null,as:null,played:false,round:1,slot:i});
+  }
+  ST.km.push({id:uid(),phase:'f',
+    home:{id:'tbd',name:'Vainqueur SF 1',flag:''},
+    away:{id:'tbd',name:'Vainqueur SF 2',flag:''},
+    hs:null,as:null,played:false,round:1,slot:0});
+  save();renderKOFilters();renderKO('playoff');showView('ko');
+}
+
+function renderKOFilters(){
+  var phases=[...new Set(ST.km.map(function(m){return m.phase;}))];
+  ge('ko-filters').innerHTML=phases.map(function(p){
+    return '<button class="pb '+(ST.koPhase===p?'on':'')+'" onclick="renderKO(\''+p+'\')">'+(KO_LABELS[p]||p)+'</button>';
+  }).join('');
+}
+function renderKO(phase){
+  ST.koPhase=phase||ST.koPhase;renderKOFilters();
+  var ms=ST.km.filter(function(m){return m.phase===ST.koPhase;});
+  ge('ko-cont').innerHTML='<div class="ko-stage">'+
+    '<div class="ko-stg-title"><em>★</em>'+(KO_LABELS[ST.koPhase])+'<em>★</em></div>'+
+    '<div class="ko-grid">'+ms.map(koCard).join('')+'</div></div>';
+}
+
+function koCard(m){
+  var htbd=m.home.id==='tbd',atbd=m.away.id==='tbd';
+  var hcls=m.played?(m.hs>=m.as?'win':'los'):(htbd?'tbdt':'');
+  var acls=m.played?(m.as>m.hs?'win':'los'):(atbd?'tbdt':'');
+  var body='<div class="kt '+hcls+'"><span>'+(m.home.flag?m.home.flag+' ':'')+m.home.name+'</span>'+
+    '<span class="ks '+(htbd?'tbds':'')+'">'+(m.played?m.hs:(htbd?'?':'—'))+'</span></div>'+
+    '<div class="kt '+acls+'"><span>'+(m.away.flag?m.away.flag+' ':'')+m.away.name+'</span>'+
+    '<span class="ks '+(atbd?'tbds':'')+'">'+(m.played?m.as:(atbd?'?':'—'))+'</span></div>';
+  if(!m.played&&!htbd&&!atbd){
+    body+='<div class="ka"><div class="ksrow">'+
+      '<input class="sinp" type="number" min="0" max="20" id="khs-'+m.id+'" placeholder="0" style="width:36px">'+
+      '<span class="ssep" style="font-size:1.1rem">—</span>'+
+      '<input class="sinp" type="number" min="0" max="20" id="kas-'+m.id+'" placeholder="0" style="width:36px">'+
+      '</div><button class="btn btn-g btn-s" style="width:100%" onclick="saveKO(\''+m.id+'\')">✔ Valider</button></div>';
+  }
+  if(m.played)body+='<div class="ka"><button class="btn btn-o btn-s" onclick="resetKO(\''+m.id+'\')">✏ Modifier</button></div>';
+  return '<div class="km">'+body+'</div>';
+}
+
+function saveKO(id){
+  var m=ST.km.find(function(x){return x.id===id;});if(!m)return;
+  var hel=ge('khs-'+id),ael=ge('kas-'+id);if(!hel||!ael)return;
+  var hs=parseInt(hel.value),as=parseInt(ael.value);
+  if(isNaN(hs)||isNaN(as)){alert('Score invalide !');return;}
+  if(hs===as){alert('Pas de match nul en KO !\nEntre le score final après prolongations ou tirs au but.');return;}
+  m.hs=hs;m.as=as;m.played=true;
+  propagateKO(m);checkChamp();save();renderKO();
+}
+function resetKO(id){
+  var m=ST.km.find(function(x){return x.id===id;});if(!m)return;
+  m.played=false;m.hs=null;m.as=null;save();renderKO();
+}
+function propagateKO(m){
+  var winner=m.hs>m.as?Object.assign({},m.home):Object.assign({},m.away);
+  var phIdx=KO_ORD.indexOf(m.phase);
+  if(phIdx<0||phIdx>=KO_ORD.length-1)return;
+  var nextPh=KO_ORD[phIdx+1];
+  var nextMs=ST.km.filter(function(x){return x.phase===nextPh;});
+  if(m.phase==='playoff'){
+    var r16=ST.km.filter(function(x){return x.phase==='r16';});
+    if(r16[m.slot])r16[m.slot].away=winner;
+  } else {
+    var target=nextMs[Math.floor(m.slot/2)];
+    if(!target)return;
+    if(m.slot%2===0)target.home=winner;else target.away=winner;
+  }
+}
+function checkChamp(){
+  var fin=ST.km.find(function(m){return m.phase==='f';});
+  if(fin&&fin.played){
+    var w=fin.hs>fin.as?fin.home:fin.away;
+    ST.champ=w;
+    ge('champ-name').textContent=(w.flag?w.flag+' ':'')+w.name;
+    ge('champ').style.display='block';
+    ge('champ').scrollIntoView({behavior:'smooth'});
+    launchConfetti();
+  }
+}
+
+/* CONFETTI */
+function launchConfetti(){
+  var c=ge('confetti');c.innerHTML='';
+  var colors=['#C9A84C','#F0D078','#8B6914','#fff','#1340A0','#27C96A'];
+  for(var i=0;i<80;i++){
+    var p=document.createElement('div');p.className='cp';
+    var col=colors[Math.floor(Math.random()*colors.length)];
+    p.style.cssText='left:'+Math.random()*100+'%;background:'+col+';width:'+(Math.random()*9+3)+'px;height:'+(Math.random()*9+3)+'px;border-radius:'+(Math.random()>.5?'50%':'2px')+';animation-duration:'+(Math.random()*3+2)+'s;animation-delay:'+(Math.random()*2)+'s;';
+    c.appendChild(p);
+  }
+  setTimeout(function(){c.innerHTML='';},9000);
+}
+
+/* RESET */
+function resetAll(){
+  if(!confirm('Réinitialiser tout le tournoi ?'))return;
+  ST.teams=[];ST.matches=[];ST.km=[];ST.form={};ST.gen=false;ST.curMD=1;ST.champ=null;ST._stats={};
+  try{localStorage.removeItem(SAVE_KEY);}catch(e){}
+  renderTeams();
+  ge('league-body').innerHTML='<tr><td colspan="11" class="msg">Génère le tournoi d\'abord !</td></tr>';
+  ge('mlist').innerHTML='<div class="msg">Génère le tournoi d\'abord !</div>';
+  ge('md-bar').innerHTML='<span class="md-label">Journée :</span>';
+  ge('ko-cont').innerHTML='<div class="msg">Complète la phase championnat d\'abord !</div>';
+  ge('ko-filters').innerHTML='';ge('champ').style.display='none';
+  ge('done-b').style.display='none';ge('confetti').innerHTML='';
+  showView('setup');
+}
+
+/* AUTO LOAD AU DÉMARRAGE */
+(function(){
+  if(load()){
+    restoreUI();
+    var notif=document.createElement('div');notif.className='notif';
+    notif.textContent='✅ Tournoi restauré !';
+    document.body.appendChild(notif);
+    setTimeout(function(){notif.remove();},3000);
+    showView('classement');
+  }
+})();
+</script>
+
+<!-- MODAL PREMIUM -->
+
+<div id="premium-modal" style="display:none;position:fixed;inset:0;background:rgba(4,9,26,.93);z-index:2000;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(12px);">
+  <div style="background:linear-gradient(145deg,rgba(11,26,58,.98),rgba(19,64,160,.25));border:1px solid rgba(201,168,76,.5);max-width:380px;width:100%;position:relative;overflow:hidden;">
+    <div style="height:3px;background:linear-gradient(90deg,var(--gold-d),var(--gold-l),var(--gold-d));"></div>
+    <div style="padding:1.6rem 1.4rem;text-align:center;">
+      <div style="font-size:2.5rem;margin-bottom:.5rem;">⭐</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.15em;background:linear-gradient(135deg,var(--gold-d),var(--gold-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.3rem;">Passe Premium</div>
+      <div style="font-family:'Rajdhani',sans-serif;font-size:.88rem;color:var(--silver);margin-bottom:1.2rem;line-height:1.6;">Débloques toutes les fonctionnalités de TMB Sports Tech !</div>
+
+```
+  <div style="display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.2rem;text-align:left;">
+    <div style="display:flex;align-items:center;gap:.5rem;font-size:.88rem;color:var(--white);font-weight:600;"><span style="color:var(--red);">❌</span> Version gratuite → 16 équipes seulement</div>
+    <div style="display:flex;align-items:center;gap:.5rem;font-size:.88rem;color:var(--gold-l);font-weight:600;"><span>⭐</span> Premium → 36 équipes (format officiel)</div>
+    <div style="display:flex;align-items:center;gap:.5rem;font-size:.88rem;color:var(--gold-l);font-weight:600;"><span>⭐</span> Premium → Tournois illimités</div>
+    <div style="display:flex;align-items:center;gap:.5rem;font-size:.88rem;color:var(--gold-l);font-weight:600;"><span>⭐</span> Premium → Support prioritaire</div>
+  </div>
+
+  <div style="background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.25);padding:.9rem;margin-bottom:1rem;">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:.2em;color:var(--silver);text-transform:uppercase;margin-bottom:.5rem;">Pour obtenir ton code Premium, contacte TMB Sports Tech sur :</div>
+    <div style="font-size:.82rem;color:var(--gold);font-weight:700;margin-bottom:.3rem;">📱 TikTok : @tmbsportstech</div>
+    <div style="font-size:.82rem;color:var(--gold);font-weight:700;margin-bottom:.3rem;">📸 Instagram : @tmb.sports.tech</div>
+    <div style="font-size:.82rem;color:var(--gold);font-weight:700;">▶️ YouTube : @TMBSportsTech</div>
+  </div>
+
+  <div style="font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:.18em;color:var(--silver);text-transform:uppercase;margin-bottom:.5rem;">Entre ton code d'activation :</div>
+  <input id="pcode" type="text" placeholder="Ex: TMB2026PRO" style="text-align:center;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.15em;margin-bottom:.7rem;text-transform:uppercase;">
+  <button onclick="activatePremium()" style="width:100%;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.13em;background:linear-gradient(135deg,var(--gold-d),var(--gold-l));color:var(--navy);border:none;padding:.65rem;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);margin-bottom:.6rem;">✅ Activer Premium</button>
+  <button onclick="closePremiumModal()" style="width:100%;font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:.1em;background:none;border:1px solid rgba(255,255,255,.15);color:var(--silver);padding:.5rem;cursor:pointer;">Continuer en gratuit</button>
+</div>
+```
+
+  </div>
+</div>
+</body>
+</html>
